@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model products {
+  id          Int      @id @default(autoincrement())
+  product     String
+  price       String
+  detail      String?
+  create_date DateTime @default(now())
+}
